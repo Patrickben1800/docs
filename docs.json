@@ -33,7 +33,8 @@
               "new-test",
               "index",
               "quickstart",
-              "development"
+              "development",
+		"my-first-doc"
             ]
           },
           {
