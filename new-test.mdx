@@ -1,0 +1,72 @@
+---
+title: "new-test"
+---
+
+````
+# Linkedin Profile Summarizer
+
+ codex/create-linkedin-summary-tool-in-python-0zb3pv
+A lightweight Flask app that fetches a public LinkedIn profile page, extracts readable text, and builds a short summary of what the person does. It now prioritizes headline, about, experience, activity (posts/comments/likes), education, certifications, skills, and interests to produce a richer summary and profession guess.
+
+A lightweight Flask app that fetches a public LinkedIn profile page, extracts readable text, and builds a short summary of what the person does.
+ main
+
+> **Reminder:** Only access and summarize content you are permitted to view. Respect LinkedIn's terms of service and applicable laws when scraping or using the tool.
+
+## Requirements
+- Python 3.10+
+- pip (for dependency installation)
+ codex/create-linkedin-summary-tool-in-python-0zb3pv
+- (Optional) An OpenAI API key set in `OPENAI_API_KEY` for ChatGPT-quality summaries
+=======
+ main
+
+## Local deployment
+1. **Clone the repository**
+   ```bash
+   git clone <repo-url>
+   cd Linkedin
+   ```
+2. **Create and activate a virtual environment** (recommended)
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows use `.venv\\Scripts\\activate`
+   ```
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Run the Flask server**
+   ```bash
+   flask --app app run --host 0.0.0.0 --port 5000
+   ```
+   The app will be available at [http://localhost:5000](http://localhost:5000).
+
+## Usage
+1. Open the app in your browser.
+ codex/create-linkedin-summary-tool-in-python-0zb3pv
+2. (Optional) Export your OpenAI API key to enable ChatGPT-powered summaries:
+   ```bash
+   export OPENAI_API_KEY="sk-..."
+   ```
+3. Enter a LinkedIn profile URL (e.g., `https://www.linkedin.com/in/example`).
+4. Click **Summarize**.
+5. The app displays:
+   - An AI summary generated via ChatGPT when an API key is present.
+   - A rule-based fallback summary and profession guess derived from public page content, weighted by sections like headline, about, experience, activity, and education.
+   - A section-by-section breakdown and the extracted text for transparency.
+=======
+2. Enter a LinkedIn profile URL (e.g., `https://www.linkedin.com/in/example`).
+3. Click **Summarize**.
+4. The app displays a best-effort guess of the person's role and a text summary derived from the public page content. You can also expand the details section to view the extracted text.
+ main
+
+## Project structure
+- `app.py` – Flask application with scraping, summarization, and routes.
+- `templates/index.html` – UI template.
+- `static/style.css` – Basic styling.
+- `requirements.txt` – Python dependencies.
+
+## Health check
+A simple `GET /health` endpoint returns `{"status": "ok"}` for container or uptime checks.
+````
